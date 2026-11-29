@@ -91,6 +91,6 @@ def render(slides, outdir):
 
 if __name__ == "__main__":
     spec = sys.argv[1]
-    ns = {"arc":arc,"header":header,"FOOTER":FOOTER,"page":page}
+    ns = {"arc":arc,"header":header,"FOOTER":FOOTER,"page":page,"ICON":ICON}
     exec(pathlib.Path(spec).read_text(encoding="utf-8"), ns)
     render(ns["SLIDES"], sys.argv[2])

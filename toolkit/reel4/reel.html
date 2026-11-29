@@ -1,0 +1,156 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*FONTS*/
+:root{--ink:#06182E;--cyan:#1FB6D3;--teal:#0E7FA0;--pearl:#EEF3F6;--silver:#9FB0C2;--coral:#D9725F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(--pearl);font-family:Man;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0}
+.abs{position:absolute}
+#top{position:absolute;top:120px;left:90px;display:flex;align-items:center;gap:20px}
+#top img{width:78px;height:78px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+#top .n{font-weight:600;font-size:24px}#top .t{font-size:17px;opacity:.6;margin-top:3px}
+.hz{left:90px;right:90px;top:256px}
+.hl .e{font-family:Corm;font-weight:500;font-size:84px;line-height:1.02}
+.hl .e i{font-style:italic;color:var(--cyan)}
+.hl .a{font-family:Naskh;font-weight:700;font-size:46px;direction:rtl;text-align:right;margin-top:12px;color:var(--silver)}
+#three{display:flex;align-items:center;gap:34px}
+#three .n{font-family:Corm;font-weight:500;font-size:210px;line-height:.8;color:var(--cyan);font-variant-numeric:lining-nums}
+#three .e{font-family:Corm;font-weight:500;font-size:68px;line-height:1}
+#three .a{font-family:Naskh;font-weight:700;font-size:44px;direction:rtl;color:var(--silver);margin-top:10px}
+#step{display:flex;align-items:center;gap:30px}
+#step .n{flex:none;width:118px;height:118px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-family:Corm;font-weight:500;font-size:84px;color:var(--cyan);font-variant-numeric:lining-nums;line-height:1}
+#step .e{font-family:Corm;font-weight:500;font-size:64px;line-height:1.02}
+#step .a{font-family:Naskh;font-weight:700;font-size:42px;direction:rtl;color:var(--silver);margin-top:6px}
+/* proof card y 540-1290 */
+#card{left:80px;width:760px;top:530px;height:770px;border-radius:34px;background:#F7F4EE;color:#06182E;padding:36px 46px;
+  box-shadow:0 60px 120px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.4) inset;transform-origin:0 0}
+.ch{display:flex;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1.5px solid rgba(6,24,46,.1)}
+.ch .av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#1FB6D3,#0E7FA0);display:flex;align-items:center;justify-content:center;font-family:Man;font-weight:700;font-size:24px;color:#06182E}
+.ch .nm{font-family:Man;font-weight:700;font-size:27px}.ch .sub{font-family:Man;font-size:20px;color:#6B7F95;margin-top:2px}
+.ch .ttl{margin-left:auto;text-align:right}.ch .ttl .a{font-family:Naskh;font-weight:700;font-size:34px}.ch .ttl .e{font-family:Man;font-size:19px;color:#6B7F95}
+.row{position:relative;padding:14px 12px 0;border-bottom:1px solid rgba(6,24,46,.07);height:208px}
+.old{position:relative;display:inline-block;float:right;text-align:right}
+.old .a{font-family:Naskh;font-weight:700;font-size:46px;direction:rtl;line-height:1.35}
+.old .e{font-family:Man;font-weight:500;font-size:22px;color:#4A5E76;margin-top:2px}
+.strike{position:absolute;right:-8px;top:34px;height:6px;border-radius:3px;background:var(--coral);transform-origin:100% 50%}
+.strike2{position:absolute;right:-4px;top:84px;height:3px;border-radius:2px;background:var(--coral);transform-origin:100% 50%}
+.new{position:absolute;left:12px;right:12px;top:112px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.new .a{font-family:Plex;font-weight:600;font-size:34px;direction:rtl;color:var(--teal);white-space:nowrap}
+.new .e{font-family:Man;font-weight:500;font-size:20px;color:#4A5E76;white-space:nowrap}
+.caret{display:inline-block;width:3px;height:32px;background:var(--teal);vertical-align:middle;margin:0 3px}
+.ok{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--teal);align-items:center;justify-content:center;vertical-align:middle;margin-left:10px}
+.tag{display:flex;align-items:center;gap:14px;padding:12px 26px 12px 16px;border-radius:999px;background:rgba(6,24,46,.92);border:1.5px solid rgba(31,182,211,.6);box-shadow:0 20px 40px rgba(0,0,0,.35);font-size:30px;font-weight:600;white-space:nowrap}
+.tag .a{font-family:Plex;font-weight:500;direction:rtl;color:var(--silver);font-size:28px}
+.tag .ck{width:38px;height:38px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center}
+#brand{left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#brand img{width:300px;height:300px;border-radius:50%;position:relative}
+#brand .nm{font-family:Corm;font-weight:500;font-size:76px;margin-top:46px;line-height:1}
+#brand .tg{font-family:Corm;font-style:italic;font-size:50px;color:var(--cyan);margin-top:26px}
+#brand .tga{font-family:Naskh;font-weight:700;font-size:44px;direction:rtl;margin-top:10px}
+#halo{position:absolute;width:520px;height:520px;border-radius:50%;top:-110px;left:50%;margin-left:-260px;background:radial-gradient(circle,rgba(31,182,211,.3),rgba(31,182,211,0) 65%)}
+#H{left:0;right:0;top:470px;display:flex;flex-direction:column;align-items:center}
+#H img{width:200px;height:200px;border-radius:50%}
+#H .t1{font-family:Naskh;font-weight:700;font-size:74px;direction:rtl;margin-top:50px}
+#H .t2{font-family:Corm;font-size:52px;color:var(--silver);margin-top:2px}
+#H .w{margin-top:56px;display:flex;align-items:center;gap:22px;padding:30px 52px;border-radius:999px;background:var(--cyan);color:var(--ink);font-weight:700;font-size:48px}
+#H .row2{margin-top:40px;font-size:32px;opacity:.85}
+#cap{position:absolute;left:80px;right:240px;bottom:490px;text-align:center;font-family:Naskh;font-weight:700;font-size:56px;line-height:1.45;direction:rtl;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="top"><img src="LOGO"><div><div class="n">Aloui Med Digital Bridge</div><div class="t">Bridging healthcare with digital solutions</div></div></div>
+
+<div id="hook" class="abs hz hl"><div class="e">Do your posts promise<br><i>“guaranteed results”?</i></div><div class="a">هل تَعِد منشوراتك بنتائج مضمونة؟</div></div>
+<div id="three" class="abs hz"><div class="n">3</div><div><div class="e">phrases to take out</div><div class="a">عبارات نحذفها من منشورات العلاج</div></div></div>
+<div id="step" class="abs hz"><div class="n" id="sn">1</div><div><div class="e" id="se"></div><div class="a" id="sa"></div></div></div>
+<div id="res" class="abs hz hl"><div class="e">Honest words,<br><i>clear expectations.</i></div><div class="a">كلمات صادقة، ومريض يعرف ما ينتظره</div></div>
+
+<div id="card" class="abs">
+ <div class="ch"><div class="av">Dr</div><div><div class="nm">Your clinic</div><div class="sub">Treatment post · draft</div></div>
+  <div class="ttl"><div class="a">جلسة الليزر</div><div class="e">Laser session</div></div></div>
+ <div class="row" id="r0"><div class="old"><div class="a">نتائج مضمونة</div><div class="e">Guaranteed results</div><div class="strike" id="k0"></div></div>
+  <div class="new"><div class="a" id="a0"></div><div class="e" id="e0"></div></div></div>
+ <div class="row" id="r1"><div class="old"><div class="a">نتائج فورية</div><div class="e">Instant results</div><div class="strike" id="k1"></div></div>
+  <div class="new"><div class="a" id="a1"></div><div class="e" id="e1"></div></div></div>
+ <div class="row" id="r2" style="border-bottom:0"><div class="old"><div class="a">أفضل عيادة في المدينة</div><div class="e">The best clinic in town</div><div class="strike" id="k2"></div></div>
+  <div class="new"><div class="a" id="a2"></div><div class="e" id="e2"></div></div></div>
+</div>
+
+<div id="t1" class="abs tag" style="left:80px;top:1180px"><span class="ck"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="#06182E" stroke-width="3" stroke-linecap="round"/></svg></span>Honest words<span class="a">كلمات صادقة</span></div>
+<div id="t2" class="abs tag" style="left:80px;top:1262px"><span class="ck"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="#06182E" stroke-width="3" stroke-linecap="round"/></svg></span>Clear expectations<span class="a">توقّعات واضحة</span></div>
+
+<div id="brand" class="abs"><div id="halo"></div><img src="LOGO"><div class="nm">Aloui Med Digital Bridge</div><div class="tg">Your posts, in Arabic and English.</div><div class="tga">منشوراتك بالعربية والإنجليزية</div></div>
+
+<div id="H" class="abs"><img src="LOGO"><div class="t1">راسِلنا على واتساب</div><div class="t2">Message us on WhatsApp</div>
+ <div class="w" id="hw"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#06182E" stroke-width="1.8"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.3-1.7-2.7-2.7l.8-1-1-2z" fill="#06182E" stroke="none"/></svg>+216 93 871 805</div>
+ <div class="row2" id="hr" style="text-align:center;line-height:1.6">amdb.agency@yahoo.com<br>@amdb_agency</div></div>
+
+<div id="cap"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const win=(t,a,b,d=.45)=>eo(p(t,a,a+d))*(1-eio(p(t,b-d,b)));
+function show(el,o,dy=0,sc=1,dx=0){el.style.opacity=o;el.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const CAPS=/*CAPS*/[];
+const SPEED=1.08, LEAD=0.3;
+// all times below are voice-over times (seconds in the original VO)
+const STEPS=[[10.1,"1","“Guaranteed”","نتائج مضمونة"],[16.7,"2","“Instant results”","نتائج فورية"],[23.5,"3","“The best in town”","أفضل عيادة في المدينة"]];
+const ROWS=[ // strike start, write start, write end, ar, en
+ [11.3,13.9,16.4,"تختلف النتائج من مريض إلى آخر","Results vary from patient to patient"],
+ [18.0,20.2,22.9,"يشرح لك الطبيب ما تتوقّعه","Your doctor explains what to expect"],
+ [24.8,27.4,30.0,"عيادة جلد وليزر في تونس","Dermatology and laser clinic, Tunis"]];
+const cv=$('bg'),cx=cv.getContext('2d');
+function drawBg(t){
+  const g=cx.createRadialGradient(820+60*Math.sin(t*.25),300+40*Math.cos(t*.2),50,700,700,1500);
+  g.addColorStop(0,'#123A6B');g.addColorStop(.45,'#0A2346');g.addColorStop(1,'#06182E');
+  cx.fillStyle=g;cx.fillRect(0,0,1080,1920);
+  cx.lineWidth=1.5;
+  for(let k=0;k<2;k++){
+    const y0=1880+k*60, amp=330-k*80, ph=t*.15+k;
+    const gr=cx.createLinearGradient(0,0,1080,0);
+    gr.addColorStop(0,'rgba(31,182,211,0)');gr.addColorStop(.5,`rgba(31,182,211,${k?0.16:0.3})`);gr.addColorStop(1,'rgba(31,182,211,0)');
+    cx.strokeStyle=gr;cx.beginPath();cx.moveTo(-100,y0);cx.quadraticCurveTo(540+40*Math.sin(ph),y0-amp*2,1180,y0);cx.stroke();
+  }
+}
+const typ=(s,t,a,b)=>s.slice(0,Math.floor(cl(p(t,a,b))*s.length));
+function setTime(T){
+  const t=(T-LEAD)*SPEED;
+  drawBg(T);
+  show($('top'),1-win(t,33.6,45,.5));
+  show($('hook'),1-eio(p(t,7.0,7.4)));
+  show($('three'),win(t,7.4,10.0,.4),(1-eo(p(t,7.4,7.8)))*30);
+  let si=-1; STEPS.forEach((s,i)=>{if(t>=s[0])si=i});
+  if(si>=0&&t<30.3){const s=STEPS[si];$('sn').textContent=s[1];$('se').textContent=s[2];$('sa').textContent=s[3];
+     const k=eo(p(t,s[0],s[0]+.4)); show($('step'),k*(1-eio(p(t,29.9,30.3))),(1-k)*26);} else show($('step'),0);
+  show($('res'),win(t,30.3,33.7,.4),(1-eo(p(t,30.3,30.7)))*26);
+  // card
+  const CO=1-eio(p(t,33.4,33.9));
+  const z=1-.2*eio(p(t,30.3,31.0));
+  show($('card'),CO,0,z);
+  // hook emphasis: pulse ring on row 0 before step 1
+  $('r0').style.background = t<10.1 ? `rgba(217,114,95,${.10+.06*Math.sin(t*4)})` : 'transparent';
+  $('r0').style.borderRadius='18px';
+  ROWS.forEach((r,i)=>{
+    const [ks,ws,we,ar,en]=r;
+    const k=eio(p(t,ks,ks+.45)); const ob=$('k'+i); ob.style.width=(k*100+ (k>0?2:0))+'%'; ob.style.right='-8px'; ob.style.opacity=k>0?1:0;
+    ob.parentNode.style.opacity=1-.55*k;
+    const typing=t>ws-.1&&t<we+.2;
+    $('a'+i).innerHTML=typ(ar,t,ws,we)+(typing?'<span class="caret"></span>':'')+(t>=we+.2?'<span class="ok"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>':'');
+    $('e'+i).textContent=typ(en,t,ws+.2,we);
+  });
+  [[30.3,'t1'],[31.6,'t2']].forEach(([a,id])=>show($(id),eo(p(t,a,a+.35))*CO,(1-eo(p(t,a,a+.4)))*24,.92+.08*eo(p(t,a,a+.4))));
+  const E=win(t,34.0,39.45,.55); show($('brand'),E,(1-eo(p(t,34.0,34.7)))*30,.95+.05*eo(p(t,34.0,34.8)));
+  $('halo').style.opacity=.6+.4*Math.sin(T*2.2);
+  const H=eo(p(t,39.45,40.0)); show($('H'),H,(1-H)*40);
+  show($('hw'),eo(p(t,39.9,40.4)),0,.92+.08*eo(p(t,39.9,40.5)));
+  show($('hr'),eo(p(t,40.5,41.0)));
+  let html='',co=0;
+  for(const [a,b,ws] of CAPS){ if(t>=a-.05&&t<b){ co=eo(p(t,a-.05,a+.12))*(1-p(t,b-.1,b));
+      html=ws.map(([w,ts],i)=>{const nx=i+1<ws.length?ws[i+1][1]:b;const cur=t>=ts&&t<nx;const on=t>=ts;
+        return `<span style="color:${cur?'#1FB6D3':on?'#EEF3F6':'rgba(238,243,246,.42)'}">${w}</span>`}).join(' ');
+      break; } }
+  $('cap').innerHTML=html; $('cap').style.opacity=co;
+}
+window.setTime=setTime; setTime(0);
+</script></body></html>
