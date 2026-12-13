@@ -1,0 +1,172 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*FONTS*/
+:root{--ink:#06182E;--cyan:#1FB6D3;--teal:#0E7FA0;--pearl:#EEF3F6;--silver:#9FB0C2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(--pearl);font-family:Man;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0}
+.abs{position:absolute}
+#top{position:absolute;top:120px;left:90px;display:flex;align-items:center;gap:20px}
+#top img{width:78px;height:78px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+#top .n{font-weight:600;font-size:24px}#top .t{font-size:17px;opacity:.6;margin-top:3px}
+.hz{left:90px;right:90px;top:250px}
+.hl .e{font-family:Corm;font-weight:500;font-size:88px;line-height:1}
+.hl .e i{font-style:italic;color:var(--cyan)}
+.hl .a{font-family:Naskh;font-weight:700;font-size:48px;direction:rtl;text-align:right;margin-top:14px;color:var(--silver)}
+#step{display:flex;align-items:center;gap:30px}
+#step .n{flex:none;width:118px;height:118px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-family:Corm;font-weight:500;font-size:84px;color:var(--cyan);font-variant-numeric:lining-nums;line-height:1}
+#step .e{font-family:Corm;font-weight:500;font-size:62px;line-height:1.02}
+#step .a{font-family:Naskh;font-weight:700;font-size:42px;direction:rtl;color:var(--silver);margin-top:6px}
+/* chat panel */
+#panel{left:80px;width:770px;top:560px;height:760px;border-radius:40px;background:linear-gradient(180deg,rgba(18,52,96,.92),rgba(8,30,58,.96));
+  box-shadow:0 60px 120px rgba(0,0,0,.5),0 0 0 1.5px rgba(159,176,194,.22) inset}
+#ph{display:flex;align-items:center;gap:18px;padding:30px 36px 24px;border-bottom:1px solid rgba(159,176,194,.16)}
+#ph .av{width:60px;height:60px;border-radius:50%;background:#2A4A72;display:flex;align-items:center;justify-content:center}
+#ph .nm{font-weight:700;font-size:26px}#ph .st{font-size:19px;color:var(--silver);margin-top:2px}
+#ph .ar{margin-left:auto;font-family:Plex;font-size:22px;color:var(--silver)}
+.bub{position:absolute;border-radius:30px;padding:20px 28px}
+#q{left:36px;top:140px;transform-origin:0 0;background:#EEF3F6;color:#06182E;border-bottom-left-radius:8px}
+#q .a{font-family:Naskh;font-weight:700;font-size:46px;direction:rtl;line-height:1.4}
+#q .e{font-family:Man;font-weight:500;font-size:21px;color:#4A5E76}
+#q .tm,.tm{font-size:16px;color:#6B7F95;text-align:right;margin-top:4px}
+#short{right:36px;top:300px;background:var(--cyan);color:#06182E;border-bottom-right-radius:8px;transform-origin:100% 50%}
+#short .a{font-family:Naskh;font-weight:700;font-size:44px;direction:rtl;line-height:1.4}
+#short .e{font-family:Man;font-weight:600;font-size:21px;color:#0B3A55}
+#open{position:absolute;left:36px;top:440px;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;color:var(--silver)}
+#open .r{width:26px;height:26px;border-radius:50%;border:2.5px dashed var(--silver)}
+#open .a{font-family:Plex;font-weight:500}
+#long{right:36px;top:290px;width:600px;background:var(--cyan);color:#06182E;border-bottom-right-radius:8px;transform-origin:100% 0}
+.ln{position:relative;padding:8px 0 10px;border-bottom:1px solid rgba(6,24,46,.14)}
+.ln:last-of-type{border-bottom:0}
+.ln .a{font-family:Plex;font-weight:600;font-size:30px;line-height:1.5;direction:rtl;text-align:right;min-height:45px}
+.ln .e{font-family:Man;font-weight:500;font-size:18px;line-height:1.4;color:#0B3A55;margin-top:2px}
+.ln .no{position:absolute;left:-104px;top:12px;width:52px;height:52px;border-radius:50%;background:#06182E;border:2px solid var(--cyan);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:Corm;font-weight:600;font-size:32px;font-variant-numeric:lining-nums}
+.dots{display:flex;gap:9px;padding:12px 4px;justify-content:flex-end}
+.dots b{width:13px;height:13px;border-radius:50%;background:#06182E;opacity:.4;display:block}
+.caret{display:inline-block;width:3px;height:30px;background:#06182E;vertical-align:middle;margin:0 3px}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:10px 20px;border-radius:999px;background:#06182E;color:var(--pearl);font-size:19px;font-weight:700}
+.chip .a{font-family:Plex;font-weight:500;color:var(--silver)}
+.tag{display:flex;align-items:center;gap:14px;padding:12px 26px 12px 16px;border-radius:999px;background:rgba(6,24,46,.92);border:1.5px solid rgba(31,182,211,.6);box-shadow:0 20px 40px rgba(0,0,0,.35);font-size:30px;font-weight:600;white-space:nowrap}
+.tag .a{font-family:Plex;font-weight:500;direction:rtl;color:var(--silver);font-size:28px}
+.tag .ck{width:38px;height:38px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center}
+#brand{left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#brand img{width:300px;height:300px;border-radius:50%;position:relative}
+#brand .nm{font-family:Corm;font-weight:500;font-size:76px;margin-top:46px;line-height:1}
+#brand .tg{font-family:Corm;font-style:italic;font-size:44px;color:var(--cyan);margin-top:26px}
+#brand .tga{font-family:Naskh;font-weight:700;font-size:44px;direction:rtl;margin-top:10px}
+#halo{position:absolute;width:520px;height:520px;border-radius:50%;top:-110px;left:50%;margin-left:-260px;background:radial-gradient(circle,rgba(31,182,211,.3),rgba(31,182,211,0) 65%)}
+#H{left:0;right:0;top:470px;display:flex;flex-direction:column;align-items:center}
+#H img{width:200px;height:200px;border-radius:50%}
+#H .t1{font-family:Naskh;font-weight:700;font-size:74px;direction:rtl;margin-top:50px}
+#H .t2{font-family:Corm;font-size:52px;color:var(--silver);margin-top:2px}
+#H .w{margin-top:56px;display:flex;align-items:center;gap:22px;padding:30px 52px;border-radius:999px;background:var(--cyan);color:var(--ink);font-weight:700;font-size:48px}
+#H .row2{margin-top:40px;font-size:32px;opacity:.85}
+#cap{position:absolute;left:80px;right:240px;bottom:490px;text-align:center;font-family:Naskh;font-weight:700;font-size:56px;line-height:1.45;direction:rtl;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="top"><img src="LOGO"><div><div class="n">Aloui Med Digital Bridge</div><div class="t">Bridging healthcare with digital solutions</div></div></div>
+
+<div id="hook" class="abs hz hl"><div class="e">A patient asks:<br><i>“How much?”</i></div><div class="a">يسألك المريض: بكم الجلسة؟</div></div>
+<div id="better" class="abs hz hl"><div class="e">A better reply,<br><i>in three lines.</i></div><div class="a">ردّ أفضل في ثلاثة أسطر</div></div>
+<div id="step" class="abs hz"><div class="n" id="sn">1</div><div><div class="e" id="se"></div><div class="a" id="sa"></div></div></div>
+<div id="res" class="abs hz hl"><div class="e">An answer,<br><i>and a next step.</i></div><div class="a">جواب، وخطوة تالية</div></div>
+
+<div id="panel" class="abs">
+ <div id="ph"><div class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9FB0C2" stroke-width="1.8"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></div>
+  <div><div class="nm">New patient</div><div class="st">Instagram message</div></div><div class="ar">مريض جديد</div></div>
+ <div id="q" class="bub"><div class="a">بكم الجلسة؟</div><div class="e">How much is a session?</div><div class="tm">21:14</div></div>
+ <div id="short" class="bub"><div class="a">اتصل بنا.</div><div class="e">Call us.</div></div>
+ <div id="open"><span class="r"></span>Question left unanswered<span class="a">· سؤال بلا جواب</span></div>
+ <div id="long" class="bub">
+  <div class="dots" id="dots"><b></b><b></b><b></b></div>
+  <div class="ln" id="l0"><span class="no">1</span><div class="a" id="a0"></div><div class="e" id="e0"></div></div>
+  <div class="ln" id="l1"><span class="no">2</span><div class="a" id="a1"></div><div class="e" id="e1"></div></div>
+  <div class="ln" id="l2"><span class="no">3</span><div class="a" id="a2"></div><div class="e" id="e2"></div>
+   <div style="text-align:right"><span class="chip" id="chip">Book a consultation<span class="a">احجز موعدًا</span></span></div></div>
+ </div>
+</div>
+<div id="t1" class="abs tag" style="left:80px;top:1350px"><span class="ck"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="#06182E" stroke-width="3" stroke-linecap="round"/></svg></span>An answer<span class="a">جواب</span></div>
+<div id="t2" class="abs tag" style="left:440px;top:1350px"><span class="ck"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="#06182E" stroke-width="3" stroke-linecap="round"/></svg></span>A next step<span class="a">خطوة تالية</span></div>
+
+<div id="brand" class="abs"><div id="halo"></div><img src="LOGO"><div class="nm">Aloui Med Digital Bridge</div><div class="tg">Your replies, ready in Arabic and English.</div><div class="tga">ردودك جاهزة بالعربية والإنجليزية</div></div>
+
+<div id="H" class="abs"><img src="LOGO"><div class="t1">راسِلنا على واتساب</div><div class="t2">Message us on WhatsApp</div>
+ <div class="w" id="hw"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#06182E" stroke-width="1.8"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.3-1.7-2.7-2.7l.8-1-1-2z" fill="#06182E" stroke="none"/></svg>+216 93 871 805</div>
+ <div class="row2" id="hr" style="text-align:center;line-height:1.6">amdb.agency@yahoo.com<br>@amdb_agency</div></div>
+
+<div id="cap"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const win=(t,a,b,d=.45)=>eo(p(t,a,a+d))*(1-eio(p(t,b-d,b)));
+function show(el,o,dy=0,sc=1,dx=0){el.style.opacity=o;el.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const CAPS=/*CAPS*/[];
+const SPEED=1.08, LEAD=0.3;
+// VO times
+const STEPS=[[11.6,"1","Thank them","اشكره على سؤاله"],[14.1,"2","Explain how the price is set","اشرح كيف يُحدَّد السعر"],[19.7,"3","Offer one next step","اقترح خطوة واحدة"]];
+const LINES=[ // type start, type end, ar, en
+ [12.3,13.9,"شكرًا على سؤالك.","Thank you for your question."],
+ [15.0,18.9,"في الاستشارة يشرح لك الطبيب الخطة والسعر حسب حالتك.","At the consultation, the doctor explains the plan and the price for your case."],
+ [20.8,24.4,"هل يناسبك موعد يوم الثلاثاء؟","Would a consultation on Tuesday suit you?"]];
+const cv=$('bg'),cx=cv.getContext('2d');
+function drawBg(t){
+  const g=cx.createRadialGradient(820+60*Math.sin(t*.25),300+40*Math.cos(t*.2),50,700,700,1500);
+  g.addColorStop(0,'#123A6B');g.addColorStop(.45,'#0A2346');g.addColorStop(1,'#06182E');
+  cx.fillStyle=g;cx.fillRect(0,0,1080,1920);
+  cx.lineWidth=1.5;
+  for(let k=0;k<2;k++){
+    const y0=1880+k*60, amp=330-k*80, ph=t*.15+k;
+    const gr=cx.createLinearGradient(0,0,1080,0);
+    gr.addColorStop(0,'rgba(31,182,211,0)');gr.addColorStop(.5,`rgba(31,182,211,${k?0.16:0.3})`);gr.addColorStop(1,'rgba(31,182,211,0)');
+    cx.strokeStyle=gr;cx.beginPath();cx.moveTo(-100,y0);cx.quadraticCurveTo(540+40*Math.sin(ph),y0-amp*2,1180,y0);cx.stroke();
+  }
+}
+const typ=(s,t,a,b)=>s.slice(0,Math.floor(cl(p(t,a,b))*s.length));
+function setTime(T){
+  const t=(T-LEAD)*SPEED;
+  drawBg(T);
+  show($('top'),1-win(t,30.3,45,.5));
+  // headlines
+  show($('hook'),1-eio(p(t,8.6,9.0)));
+  show($('better'),win(t,9.0,11.55,.4),(1-eo(p(t,9.0,9.4)))*28);
+  let si=-1; STEPS.forEach((s,i)=>{if(t>=s[0])si=i});
+  if(si>=0&&t<26.3){const s=STEPS[si];$('sn').textContent=s[1];$('se').textContent=s[2];$('sa').textContent=s[3];
+     const k=eo(p(t,s[0],s[0]+.4)); show($('step'),k*(1-eio(p(t,25.9,26.3))),(1-k)*26);} else show($('step'),0);
+  show($('res'),win(t,26.3,30.4,.4),(1-eo(p(t,26.3,26.7)))*26);
+  // panel
+  const PO=1-eio(p(t,30.2,30.7));
+  show($('panel'),PO,0,1-.03*eio(p(t,26.3,27)));
+  const qz=eio(p(t,4.6,5.3)); show($('q'),1,0,1.32-.32*qz);
+  $('q').style.boxShadow=(t>6.7&&t<9.2)?`0 0 0 ${3+2*Math.sin(t*5)}px rgba(31,182,211,.55)`:'none';
+  const sIn=eo(p(t,5.3,5.7)), sOut=eio(p(t,8.9,9.5));
+  show($('short'),sIn*(1-sOut)*(1-.5*eo(p(t,6.7,7.2))),(1-sIn)*20,(.85+.15*sIn)*(1-.4*sOut));
+  show($('open'),eo(p(t,6.9,7.3))*(1-eio(p(t,8.9,9.3))),(1-eo(p(t,6.9,7.3)))*10);
+  const LI=eo(p(t,9.4,9.9));
+  show($('long'),LI,(1-LI)*30,.96+.04*LI);
+  show($('dots'),t<12.3?LI:0); $('dots').style.display=t<12.3?'flex':'none';
+  [...$('dots').children].forEach((b,i)=>b.style.opacity=.25+.5*(.5+.5*Math.sin(t*7-i*1.1)));
+  LINES.forEach(([ws,we,ar,en],i)=>{
+    const on=t>=ws-.1; $('l'+i).style.display=on?'block':'none';
+    const typing=t>ws-.1&&t<we+.1;
+    $('a'+i).innerHTML=typ(ar,t,ws,we)+(typing?'<span class="caret"></span>':'');
+    $('e'+i).style.opacity=eo(p(t,we,we+.5));$('e'+i).textContent=en;
+    const no=$('l'+i).querySelector('.no'); const k=eo(p(t,ws-.1,ws+.3)); no.style.transform=`scale(${.6+.4*k})`; no.style.opacity=k;
+  });
+  show($('chip'),eo(p(t,24.4,24.8)),0,.9+.1*eo(p(t,24.4,24.9)));
+  show($('t1'),0);show($('t2'),0);
+  const E=win(t,30.6,36.35,.55); show($('brand'),E,(1-eo(p(t,30.6,31.3)))*30,.95+.05*eo(p(t,30.6,31.4)));
+  $('halo').style.opacity=.6+.4*Math.sin(T*2.2);
+  const H=eo(p(t,36.35,36.9)); show($('H'),H,(1-H)*40);
+  show($('hw'),eo(p(t,36.8,37.3)),0,.92+.08*eo(p(t,36.8,37.4)));
+  show($('hr'),eo(p(t,37.4,37.9)));
+  let html='',co=0;
+  for(const [a,b,ws] of CAPS){ if(t>=a-.05&&t<b){ co=eo(p(t,a-.05,a+.12))*(1-p(t,b-.1,b));
+      html=ws.map(([w,ts],i)=>{const nx=i+1<ws.length?ws[i+1][1]:b;const cur=t>=ts&&t<nx;const on=t>=ts;
+        return `<span style="color:${cur?'#1FB6D3':on?'#EEF3F6':'rgba(238,243,246,.42)'}">${w}</span>`}).join(' ');
+      break; } }
+  $('cap').innerHTML=html; $('cap').style.opacity=co;
+}
+window.setTime=setTime; setTime(0);
+</script></body></html>
