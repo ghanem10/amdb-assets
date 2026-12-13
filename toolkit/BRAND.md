@@ -34,6 +34,7 @@ Best times from Metricool data: Instagram/Facebook 10:00 on weekdays (Friday 10:
 - ElevenLabs connector (creative_generate_speech, eleven_v3, same voice) works with the user's credits, but its file host (elevenlabsusercontent.com) is blocked by the cloud sandbox egress, so the audio cannot be downloaded there. Use it only where that host is reachable.
 - Fallback when ElevenLabs is blocked (Speko asks for a $5 top-up before ElevenLabs; ElevenLabs free plan can be busy): Speko munsit voice ar-msa-male-2 (Hassan, MSA). It added a vowel before the first word in week 2; check the first 0.5 s on a spectrogram and trim at the stop closure.
 - Safe zone: captions bottom edge above y=1440, nothing important in the right 230 px below y=500 (Instagram buttons). Run rayen-reel-editor qc.py on the render and read the safe-zone sheet.
+- toolkit/reel5 is the week 5 version (chat thread: one-word reply dims, full reply types line by line with numbers in the margin; caption blocks split evenly per phrase so no one-word blocks).
 - toolkit/reel2 is the week 2 version (review card scene, step header, typed reply, word-synced captions).
 
 ## Hosting media
@@ -51,7 +52,15 @@ Push media to github.com/ghanem10/amdb-assets under weekN/, then use https://raw
 - Keep bio and UI text in mock-ups short enough to fit one line; a wrapped last word reads as an orphan at full size.
 - Metricool: check getScheduledPosts for status ERROR after each week. "You have reached your Metricool account limit" stopped the Nov 20-21 posts; scheduling still succeeds, the failure only shows at publish time.
 
+- Week 5: still-life objects with two-layer shadows (tight contact + soft ambient) read as premium and less "UI template" than phone frames: desk calendar with a folded page corner, prescription pad with a pen, technical-drawing callouts on a post. Keep a warm paper tone (#F7F4EE) for objects only.
+- Scope interior-slide CSS to a container (.top .e) so it does not leak into mock-up elements with the same class names.
+- Keep a pen or prop off the text: lay it along the free edge of the object, not across it.
+- Week 5 voice: ElevenLabs via Speko still needs a $5 top-up; munsit Hassan used. Both transcriptions write the brand's last word as "بريد"; the spectrogram shows a weak final "dj". Listen at the brand name each week.
+- Canva has no AMDB brand kit (checked Dec 2026), so the HTML toolkit stays the main tool.
+
 ## Week log
 - Week 1 (11-14 Nov 2026): first impression post, carousel "three signs", reel "patients search before they book", services post.
 - Week 2 (16-21 Nov 2026): Mon Google Maps profile checklist (image), Wed reel "bad review, don't delete it" (reputation), Fri carousel "three posts that build trust before the first visit", Sat bilingual "speak to every patient in their language". Week 1 data: carousel had the most IG views; LinkedIn video had the most impressions (38). Reel voice: munsit Hassan (ElevenLabs unavailable).
 - Week 3 (26-28 Nov 2026, approved late so moved from Mon-Fri to Thu-Sat): Thu 10:00 image "Patients write at night. Who replies?" (WhatsApp Business away message), Thu 18:00 reel "Can a new patient book from your bio?" (LinkedIn 13:00 to avoid two LinkedIn posts at 11:00), Fri 10:00 carousel "Three Story Highlights that work like a mini website", Sat 10:00 image "You approve. We publish." Week 2 data: Maps image best on IG (9 views), reels 6-7 views with 50% skip rate, LinkedIn video 38 impressions in week 1. Reel voice: munsit Hassan. Metricool limit not fixed at scheduling time, so these may fail until 1 Dec.
+- Week 4 (planned 1-5 Dec 2026): never scheduled (no approval reached the session). Media and copy stay in week4/ and posts_week4.json and can be reused.
+- Week 5 (14-19 Dec 2026, approved 13 Dec): Mon 10:00 image "New hours for the new year? Tell patients first." (desk calendar), Wed 18:00 reel "How much is a session?" (three-line reply, no prices; LinkedIn 11:00), Fri 10:00 carousel "Three parts of a clear treatment post" (PDF on LinkedIn), Sat 10:00 image "Founded by a doctor, for doctors." (Rx pad). LinkedIn 11:00 each day. Context: nothing published since 20 Nov (week 3 failed with the Metricool account limit); IG had 3 followers. Check getScheduledPosts for ERROR after 14 Dec 10:00.
