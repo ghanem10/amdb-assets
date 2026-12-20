@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*FONTS*/
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#06182E;color:#EEF3F6;font-family:Man,Plex;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+#room{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px}
+#room img,#blur img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#blur{position:absolute;inset:0}
+#vt{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(6,24,46,.72),rgba(6,24,46,0))}
+#vb{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(0deg,rgba(6,24,46,.92) 25%,rgba(6,24,46,0))}
+#top{position:absolute;top:112px;left:90px;display:flex;align-items:center;gap:20px}
+#top img{width:78px;height:78px;border-radius:50%}
+#top .n{font-weight:600;font-size:24px}#top .t{font-size:17px;opacity:.7;margin-top:3px}
+.hl{position:absolute;left:90px;right:90px;top:222px;font-family:Corm;font-weight:500;font-size:76px;line-height:1;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+#card{left:205px;width:670px;top:500px;height:730px;border-radius:34px;background:#FBFAF6;color:#06182E;box-shadow:0 70px 120px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.25)}
+#ch{display:flex;align-items:center;gap:18px;padding:30px 36px 24px;border-bottom:2px solid rgba(11,42,85,.1)}
+#ch .d{width:62px;height:62px;border-radius:50%;background:#0B2A55;display:flex;align-items:center;justify-content:center}
+#ch .n{font-weight:700;font-size:28px}#ch .s{font-size:21px;color:#5B7088;margin-top:2px}
+#ch .r{margin-left:auto;font-family:Plex;font-weight:500;font-size:24px;color:#5B7088;direction:rtl}
+.slot{position:absolute;left:36px;right:36px;border-radius:22px;border:2.5px dashed rgba(14,127,160,.35)}
+.fill{position:absolute;left:36px;right:36px;border-radius:22px;background:#E9F1F6;overflow:hidden}
+#f1 .a{font-family:Naskh;font-weight:700;font-size:38px;direction:rtl;text-align:right;line-height:1.4;padding:16px 28px 0}
+#f1 .e{font-size:24px;font-weight:500;color:#3A4E66;padding:4px 28px 0}
+#f2 .tx{position:absolute;right:28px;top:22px;text-align:right}
+#f2 .a{font-family:Naskh;font-weight:700;font-size:34px;direction:rtl}#f2 .e{font-size:23px;font-weight:500;color:#3A4E66}
+.btn{position:absolute;top:0;height:140px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:290px;transform-origin:50% 50%}
+.btn .a{font-family:Naskh;font-weight:700;font-size:36px;line-height:1.3}.btn .e{font-size:21px;font-weight:600}
+#tag{left:540px;top:742px;transform-origin:50% 50%;white-space:nowrap;display:flex;align-items:center;gap:16px;padding:16px 30px;border-radius:999px;background:#FBFAF6;color:#06182E;font-size:30px;font-weight:700;box-shadow:0 26px 50px rgba(0,0,0,.45);font-variant-numeric:lining-nums}
+#tag b{font-family:Plex;font-weight:500;color:#0E7FA0}
+#tag i{width:18px;height:18px;border-radius:50%;display:block}
+#brand{left:0;right:0;top:470px;text-align:center}
+#brand img{width:270px;height:270px;border-radius:50%;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+#brand .nm{font-family:Corm;font-weight:500;font-size:80px;line-height:1;margin-top:44px}
+#brand .tg{font-family:Corm;font-weight:500;font-size:46px;line-height:1.15;margin-top:26px;color:#C9DCEB}
+#brand .ta{font-family:Naskh;font-weight:700;font-size:44px;direction:rtl;margin-top:16px}
+#cta{left:0;right:0;top:470px;text-align:center}
+#cta img{width:190px;height:190px;border-radius:50%}
+#cta .a{font-family:Naskh;font-weight:700;font-size:78px;direction:rtl;margin-top:34px;line-height:1.4}
+#cta .e{font-family:Corm;font-weight:500;font-size:56px}
+#cta .w{display:inline-flex;align-items:center;gap:20px;margin-top:44px;padding:28px 48px;border-radius:999px;background:#1FB6D3;color:#06182E;font-weight:700;font-size:46px}
+#cta .r{margin-top:34px;font-size:31px;line-height:1.6}
+#cap{position:absolute;left:215px;right:215px;bottom:488px;text-align:center;font-family:Naskh;font-weight:700;font-size:56px;line-height:1.42;direction:rtl;text-wrap:balance;text-shadow:0 3px 18px rgba(0,0,0,.75)}
+</style></head><body>
+<div id="room"><img id="dim" src="B6/F_dim.png"><img id="lit" src="B6/F_lit.png">
+<svg class="abs" style="left:0;top:0" width="1080" height="1920"><g id="sh" opacity=".25" transform="translate(4,6)"></g><g id="hd"></g></svg></div>
+<div id="blur"><img id="bd" src="B6/B_dim.jpg"><img id="bl" src="B6/B_lit.jpg"></div>
+<div id="vt"></div><div id="vb"></div>
+<div id="top"><img src="LOGO"><div><div class="n">Aloui Med Digital Bridge</div><div class="t">Bridging healthcare with digital solutions</div></div></div>
+<div class="hl" id="h0">10:30, and the chair is empty.</div>
+<div class="hl" id="h1">The patient didn't come or call.</div>
+<div class="hl" id="h2">One message, the day before.</div>
+<div class="hl" id="h3">Three things to write in it.</div>
+<div class="hl" id="h4">Now you can offer 10:30 again.</div>
+<div id="card" class="abs">
+ <div id="ch"><div class="d"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#EEF3F6" stroke-width="1.8"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg></div><div><div class="n">Your clinic</div><div class="s">The day before, 10:30</div></div><div class="r">عيادتك</div></div>
+ <div class="slot" id="s1" style="top:150px;height:136px"></div><div class="slot" id="s2" style="top:306px;height:200px"></div><div class="slot" id="s3" style="top:526px;height:170px"></div>
+ <div class="fill" id="f1" style="top:150px;height:136px"><div class="a" id="f1a"></div><div class="e" id="f1e">Your appointment is tomorrow at 10:30</div></div>
+ <div class="fill" id="f2" style="top:306px;height:200px"><svg width="598" height="200" viewBox="0 0 598 200"><rect width="598" height="200" fill="#DCE8F0"/><g stroke="#fff" stroke-width="13" fill="none"><path d="M-10 150 L240 92 L620 168"/><path d="M90 -10 L150 220"/><path d="M262 -10 L232 220"/><path d="M-10 40 L340 8"/></g><path d="M300 220 Q330 120 620 96" stroke="#BCD9E8" stroke-width="30" fill="none"/><path id="rt" d="M30 141 L240 92" stroke="#0E7FA0" stroke-width="6" stroke-dasharray="216" fill="none"/></svg>
+  <svg id="pin" class="abs" style="left:205px;top:14px" width="70" height="84" viewBox="0 0 24 29"><path d="M12 28s-9-9.5-9-16.500a9 9 0 0 1 18 0C21 18.500 12 28 12 28z" fill="#0B2A55"/><circle cx="12" cy="11.500" r="3.600" fill="#1FB6D3"/></svg>
+  <div class="tx" style="background:rgba(251,250,246,.94);border-radius:16px;padding:8px 20px 12px;top:80px;right:18px"><div class="a">موقع العيادة</div><div class="e">Find us on the map</div></div></div>
+ <div class="abs" id="f3" style="left:36px;top:540px;width:598px;height:140px"><div class="btn" id="b2" style="left:0;background:#E9F1F6;color:#0B2A55"><div class="a">أؤجّل</div><div class="e">Postpone</div></div><div class="btn" id="b1" style="right:0;background:#0B2A55;color:#EEF3F6"><div class="a">أؤكّد</div><div class="e">Confirm</div></div></div>
+</div>
+<div id="tag" class="abs"><i id="ti"></i><span id="te"></span><b id="ta"></b></div>
+<div id="brand" class="abs"><img src="LOGO"><div class="nm">Aloui Med Digital Bridge</div><div class="tg">Reminder messages,<br>in Arabic and English</div></div>
+<div id="cta" class="abs"><img src="LOGO"><div class="a">راسِلنا على واتساب</div><div class="e">Message us on WhatsApp</div><div class="w"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#06182E" stroke-width="1.800"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.300-1.700-2.700-2.700l.8-1-1-2z" fill="#06182E" stroke="none"/></svg>+216 93 871 805</div><div class="r">amdb.agency@yahoo.com<br>@amdb_agency</div></div>
+<div id="cap"></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const win=(t,a,b,d=.35)=>eo(p(t,a,a+d))*(1-io(p(t,b-.25,b)));
+function S(id,o,tr=''){const e=$(id);e.style.opacity=o;e.style.transform=tr;e.style.visibility=o<.002?'hidden':'visible'}
+const CAPS=/*CAPS*/[];if(CAPS[0])CAPS[0][0]=0;
+const CX=540,CY=517.6;
+function hand(a,len,w,c,tail=14){return `<line x1="${CX-tail*Math.sin(a)}" y1="${CY+tail*Math.cos(a)}" x2="${CX+len*Math.sin(a)}" y2="${CY-len*Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}
+function clock(min,sec){const m=min/60*2*Math.PI,h=min/720*2*Math.PI,s=sec/60*2*Math.PI;
+  const g=(a,b,c)=>hand(h,46,8,a)+hand(m,70,5.5,b)+hand(s,76,2.4,c,20);
+  $('hd').innerHTML=g('#06182E','#06182E','#0E7FA0')+`<circle cx="${CX}" cy="${CY}" r="6" fill="#06182E"/>`; $('sh').innerHTML=g('#06182E','#06182E','#06182E')}
+const typ=(s,k)=>s.slice(0,Math.round(cl(k)*s.length));
+function setTime(t){
+  // clock: 10:30, drifts to 10:50 while nobody comes, rewinds one turn for "the day before", back to 10:30
+  let min=630+20*io(p(t,3.1,6.5)); if(t>6.76) min=650-(650-630+720)*io(p(t,6.76,8.0));
+  const tick=Math.floor(t)+eo(p(t%1,0,.18))-1; clock(min,tick+12);
+  // light
+  let L=0.0; if(t>6.76)L=.35*io(p(t,6.8,8)); if(t>20.9)L=.0+.35*(1-p(t,20.9,21.4)); if(t>23.7)L=io(p(t,25.3,26.3));
+  $('lit').style.opacity=L; $('bl').style.opacity=L;
+  // camera
+  let z=1+.10*eo(p(t,0,3))*0+.045*p(t,0,3.03)+.10*io(p(t,3.0,4.2))+.03*p(t,4.2,6.76); if(t>6.76) z=1.175-.175*io(p(t,6.76,8.0)); if(t>20.9) z=1.02+.05*p(t,21,26.8);
+  $('room').style.transform=`scale(${z})`;
+  const B=Math.max(win(t,8.0,21.5,.6),t>26.5?eo(p(t,26.6,27.3)):0); $('blur').style.opacity=B; $('blur').style.transform=`scale(${1.04+.004*t})`;
+  const D=t>26.5?eo(p(t,26.7,27.3)):0; $('vt').style.height=(560+D*700)+'px';
+  S('top',1-D);
+  S('h0',1-io(p(t,2.8,3.03)));
+  const h=(id,a,b)=>{const k=eo(p(t,a,a+.4));S(id,k*(1-io(p(t,b-.25,b))),`translateY(${(1-k)*24}px)`)};
+  h('h1',3.03,6.76);h('h2',6.80,9.88);h('h3',9.92,20.95);h('h4',21.6,26.75);
+  // card
+  const ci=eo(p(t,7.95,8.6)),co=io(p(t,20.95,21.45)); S('card',ci*(1-co),`translateY(${(1-ci)*140+co*60}px) scale(${.94+.06*ci-.08*co})`);
+  ['s1','s2','s3'].forEach((s,i)=>S(s,eo(p(t,9.95+i*.35,10.4+i*.35))*(1-eo(p(t,[12.3,14.6,18.95][i],[12.6,14.9,19.2][i])))));
+  const k1=eo(p(t,12.3,12.65)); S('f1',k1,`translateY(${(1-k1)*14}px)`); $('f1a').textContent=typ('موعدك غدًا، الساعة العاشرة والنصف',p(t,12.4,13.5)); S('f1e',eo(p(t,13.35,13.7)));
+  const k2=eo(p(t,14.6,15.0)); S('f2',k2,`translateY(${(1-k2)*14}px)`); $('rt').style.strokeDashoffset=216*(1-io(p(t,14.9,15.7))); const pk=p(t,15.5,15.85); S('pin',eo(p(t,15.5,15.65)),`translateY(${-40*Math.pow(1-pk,2)}px)`);
+  S('f3',1);
+  const btn=(id,a,pr)=>{const k=eo(p(t,a,a+.35)); const pp=pr?Math.sin(Math.PI*p(t,pr,pr+.35)):0; S(id,k,`scale(${.8+.2*k-.07*pp})`)};
+  btn('b1',19.15);btn('b2',19.85,20.5);
+  if(t>20.62){$('b2').style.background='#1FB6D3';$('b1').style.opacity=1-.6*eo(p(t,20.62,20.8))} else $('b2').style.background='#E9F1F6';
+  // tag on the chair
+  const tg=win(t,22.0,26.75,.4), sw=p(t,25.3,25.6); $('te').textContent=t<25.45?'10:30 is free':'10:30 is booked'; $('ta').textContent=t<25.45?'الموعد متاح':'محجوز'; $('ti').style.background=t<25.45?'#9FB0C2':'#1FB6D3';
+  S('tag',tg,`translate(-50%,0) scale(${(.9+.1*tg)*(1+.08*Math.sin(Math.PI*sw))})`);
+  const bk=win(t,26.95,32.5,.5); S('brand',bk,`translateY(${(1-eo(p(t,26.95,27.6)))*30}px)`);
+  const c=eo(p(t,32.55,33.05)); S('cta',c,`translateY(${(1-c)*36}px)`);
+  let H='',o=0; for(const [a,b,ws] of CAPS){ if(t>=a-.05&&t<b&&t<34.3){o=Math.max(a<.01?1:0,eo(p(t,a-.05,a+.1)))*(1-p(t,b-.08,b)); H=ws.map(([w,s],i)=>{const n=i+1<ws.length?ws[i+1][1]:b;const cur=t>=s&&t<n&&t<33.9;return `<span style="color:${cur?'#5FD3E8':t>=s?'#EEF3F6':'rgba(238,243,246,.5)'}">${w}</span>`}).join(' ');break}}
+  if(t>32.5)o=0; $('cap').innerHTML=H;$('cap').style.opacity=o;
+}
+window.setTime=setTime;setTime(0);
+</script></body></html>
